@@ -56,6 +56,10 @@
   .projet-vedette ul.tags { padding-left: 0; }
   .tags li { font-size: .82rem; background: #f1f2ee; border: 1px solid var(--bord);
         padding: 2px 10px; border-radius: 99px; margin: 0 !important; }
+  .projet-boutique { margin-top: 22px; padding: 28px; }
+  .projet-boutique h3 { font-size: 1.3rem; }
+  .projet-boutique ul:not(.tags) { padding-left: 20px; margin: 10px 0 16px; }
+  .projet-boutique ul.tags { padding-left: 0; }
   .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 22px; }
   .carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 22px; }
   .carte h3 { margin: 0 0 6px; font-size: 1.1rem; }
@@ -75,6 +79,8 @@
   .offre ul { columns: 2; padding-left: 20px; margin: 12px 0 24px; }
   .offre .btn { border-color: #fff; color: var(--vert); background: #fff; }
   .offre .btn.vide { background: transparent; color: #fff; }
+  .btn.whatsapp, .offre .btn.whatsapp { background: #25d366; border-color: #25d366; color: #fff; }
+  .btn.whatsapp:hover { background: #1ebe5a; }
   footer { padding: 30px 0 50px; color: var(--gris); font-size: .9rem; border-top: 1px solid var(--bord); }
   @media (max-width: 760px) {
     nav ul { display: none; }
@@ -107,7 +113,7 @@
       Basée à Lomé, je m'intéresse à la data et à l'IA au service des services publics.</p>
     <div class="boutons">
       <a class="btn plein" href="#projets">Voir mes projets</a>
-      <a class="btn" href="#contact">Me contacter</a>
+      <a class="btn whatsapp" href="https://wa.me/22898757099?text=Bonjour%20Abid%C3%A9%2C%20j%27ai%20vu%20votre%20portfolio%20et%20je%20souhaite%20discuter%20d%27un%20projet." target="_blank" rel="noopener">Écrire sur WhatsApp</a>
     </div>
   </div>
 </header>
@@ -135,7 +141,10 @@
           <li>14 tests automatiques</li>
         </ul>
         <ul class="tags"><li>Odoo 17</li><li>Python</li><li>PostgreSQL</li><li>XML / QWeb</li><li>Tests unitaires</li></ul>
-        <a class="btn plein" href="https://github.com/abidenabik19/odoo-ecole-togo">Voir le code sur GitHub</a>
+        <div class="boutons">
+          <a class="btn plein" href="https://github.com/abidenabik19/odoo-ecole-togo">Voir le code sur GitHub</a>
+          <a class="btn" href="https://github.com/abidenabik19/odoo-ecole-togo#installation">Installer et tester le module</a>
+        </div>
       </div>
       <div class="captures">
         <img src="assets/ecole-fiche-eleve.jpg" alt="Fiche élève : tranches de scolarité, montants payés et score de risque" loading="lazy">
@@ -144,6 +153,23 @@
           <img src="assets/ecole-impayes.jpg" alt="Liste des impayés en retard par élève et par tranche" loading="lazy">
         </div>
       </div>
+    </article>
+
+    <article class="carte projet-boutique">
+      <span class="etiquette">En ligne</span>
+      <h3>JTF DE FOREVER : boutique en ligne avec paiement Mobile Money</h3>
+      <p>Site e-commerce pour une vendeuse : matériaux de construction, cosmétiques et artisanat.
+        Le client choisit ses articles, confirme sa commande, puis paie par Mobile Money ou en kiosque.</p>
+      <ul>
+        <li>Catalogue par catégories, en grille ou en liste, avec formats et prix par variante</li>
+        <li>Stock en temps réel, ventes au mètre ou au demi-m³, promotions</li>
+        <li>Dates de péremption suivies pour les cosmétiques</li>
+        <li>Livraison avec estimation des frais par géolocalisation, ou retrait en boutique</li>
+        <li>Paiement d'un acompte, le reste à la livraison</li>
+        <li>Demande de devis pour les grosses quantités et espace vendeuse</li>
+      </ul>
+      <ul class="tags"><li>Django</li><li>Python</li><li>Form.io</li><li>Tailwind CSS</li><li>Mobile Money</li></ul>
+      <a class="btn plein" href="https://nabik.pythonanywhere.com/" target="_blank" rel="noopener">Visiter la boutique</a>
     </article>
 
     <div class="grille">
@@ -225,6 +251,7 @@
         <li>Tableaux de bord et analyse de données</li>
       </ul>
       <div class="boutons">
+        <a class="btn whatsapp" href="https://wa.me/22898757099?text=Bonjour%20Abid%C3%A9%2C%20j%27ai%20vu%20votre%20portfolio%20et%20je%20souhaite%20discuter%20d%27un%20projet." target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn" href="mailto:whynotnabik@gmail.com">whynotnabik@gmail.com</a>
         <a class="btn vide" href="https://github.com/abidenabik19">GitHub</a>
       </div>
