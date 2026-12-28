@@ -78,6 +78,7 @@
   .offre .btn.vide { background: transparent; color: #fff; }
   .btn.whatsapp, .offre .btn.whatsapp { background: #25d366; border-color: #25d366; color: #fff; }
   .btn.whatsapp:hover { background: #1ebe5a; }
+  .captures img { cursor: zoom-in; }
   footer { padding: 30px 0 50px; color: var(--gris); font-size: .9rem; border-top: 1px solid var(--bord); }
   @media (max-width: 760px) {
     nav ul { display: none; }
@@ -165,6 +166,8 @@
           <li><strong>Caisse sur place :</strong> espèces, T-Money ou Flooz, remise, monnaie à rendre avec les billets proposés, vente à crédit</li>
           <li><strong>Commandes en kanban :</strong> à payer, à valider, à livrer, clôturées</li>
           <li><strong>Stock :</strong> alertes de stock bas et de péremption, journal des arrivages</li>
+          <li><strong>Rapports :</strong> ventes, bénéfice, panier moyen, valeur du stock ; export PDF et envoi sur WhatsApp</li>
+          <li><strong>Suivi de commande</strong> pour le client, avec bon de commande à télécharger</li>
           <li><strong>Vendeuses :</strong> comptes séparés ; une vendeuse ne voit ni les rapports ni les bénéfices</li>
           <li><strong>Assistant :</strong> un chat qui répond aux questions sur les stocks, les ventes et les commandes</li>
           <li>Connexion faciale pour la propriétaire</li>
@@ -177,9 +180,14 @@
       <div class="captures">
         <img src="assets/jtf-catalogue.jpg" alt="Boutique JTF DE FOREVER : catalogue avec filtres par catégorie et prix en FCFA" loading="lazy">
         <img src="assets/jtf-caisse.jpg" alt="Caisse : vente sur place avec paiement en espèces, T-Money ou Flooz" loading="lazy">
+        <img src="assets/jtf-rapports.jpg" alt="Rapports : ventes, bénéfice, panier moyen, stock restant, export PDF et WhatsApp" loading="lazy">
         <div class="duo">
           <img src="assets/jtf-tableau-de-bord.jpg" alt="Tableau de bord : ventes du jour, stock bas, péremption et assistant" loading="lazy">
           <img src="assets/jtf-vendeuses.jpg" alt="Gestion des comptes des vendeuses" loading="lazy">
+        </div>
+        <div class="duo">
+          <img src="assets/jtf-commande.jpg" alt="Commande : livraison ou retrait, frais estimés par géolocalisation" loading="lazy">
+          <img src="assets/jtf-suivi.jpg" alt="Suivi de commande avec bon de commande à télécharger" loading="lazy">
         </div>
       </div>
     </article>
@@ -275,5 +283,11 @@
   <div class="conteneur">© Abidé NABIK · Lomé, Togo</div>
 </footer>
 
+<script>
+  // Un clic sur une capture l'ouvre en grand dans un nouvel onglet
+  document.querySelectorAll('.captures img').forEach(function (img) {
+    img.addEventListener('click', function () { window.open(img.src, '_blank'); });
+  });
+</script>
 </body>
 </html>
