@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abidé NABIK · Python, Django and Odoo Developer · Lomé</title>
+<meta name="description" content="Abidé NABIK, Python, Django and Odoo developer in Lomé, Togo. Business software, digital public services, data and AI.">
+<meta property="og:title" content="Abidé NABIK · Python, Django and Odoo Developer">
+<meta property="og:description" content="Business software built for Togolese realities: Mobile Money, SMS, phone.">
+<meta property="og:image" content="https://abidenabik19.github.io/assets/ecole-fiche-eleve.jpg">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="alternate" hreflang="en" href="https://abidenabik19.github.io/en/">
+<link rel="alternate" hreflang="fr" href="https://abidenabik19.github.io/">
+<style>
+  :root {
+    --vert: #006a4e; --vert-clair: #e6f2ee; --jaune: #ffce00; --rouge: #d21034;
+    --texte: #1d2327; --gris: #5b6670; --fond: #fafaf7; --carte: #ffffff; --bord: #e4e6e1;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         color: var(--texte); background: var(--fond); line-height: 1.6; }
+  a { color: var(--vert); }
+  .conteneur { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(250,250,247,.94);
+        backdrop-filter: blur(6px); border-bottom: 1px solid var(--bord); }
+  nav .conteneur { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  nav .nom { font-weight: 700; text-decoration: none; color: var(--texte); }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  nav .droite { display: flex; align-items: center; gap: 22px; }
+  nav .langue { font-weight: 700; font-size: .85rem; text-decoration: none; color: var(--vert);
+        border: 2px solid var(--vert); border-radius: 6px; padding: 2px 8px; }
+  nav .langue:hover { background: var(--vert); color: #fff; }
+  nav ul a { text-decoration: none; color: var(--gris); font-size: .95rem; }
+  nav ul a:hover { color: var(--vert); }
+  header.hero { padding: 96px 0 84px; min-height: 600px;
+        background:
+          linear-gradient(90deg, var(--fond) 0%, var(--fond) 54%, rgba(250,250,247,.5) 64%, rgba(250,250,247,0) 76%),
+          url("../assets/abide.jpg") right 0 top 18% / auto 135% no-repeat;
+        background-color: var(--fond); }
+  header.hero .conteneur > * { max-width: 600px; }
+  .drapeau { display: flex; gap: 0; width: 72px; height: 6px; border-radius: 3px; overflow: hidden; margin-bottom: 22px; }
+  .drapeau span { flex: 1; } .drapeau span:nth-child(1){background:var(--vert)}
+  .drapeau span:nth-child(2){background:var(--jaune)} .drapeau span:nth-child(3){background:var(--rouge)}
+  h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 0 14px; }
+  .slogan { font-size: 1.15rem; font-style: italic; font-weight: 600; color: var(--vert); margin: 0 0 14px; }
+  .sous-titre { font-size: 1.2rem; color: var(--gris); max-width: 680px; margin: 0 0 28px; }
+  .boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600;
+         text-decoration: none; border: 2px solid var(--vert); }
+  .btn.plein { background: var(--vert); color: #fff; }
+  .btn.plein:hover { background: #00563f; }
+  section { padding: 56px 0; border-top: 1px solid var(--bord); }
+  h2 { font-size: 1.7rem; margin: 0 0 8px; }
+  .intro { color: var(--gris); margin: 0 0 30px; max-width: 720px; }
+  .apropos { max-width: 760px; font-size: 1.06rem; }
+  .apropos p { margin: 0 0 14px; }
+  .projet-vedette { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: start;
+        background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 28px; }
+  .etiquette { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+        text-transform: uppercase; color: var(--vert); background: var(--vert-clair);
+        padding: 3px 10px; border-radius: 99px; margin-bottom: 10px; }
+  .projet-vedette h3 { font-size: 1.45rem; margin: 0 0 10px; }
+  .projet-vedette ul { padding-left: 20px; margin: 14px 0 20px; }
+  .projet-vedette li { margin-bottom: 6px; }
+  .captures { display: grid; gap: 12px; }
+  .captures img { width: 100%; border-radius: 8px; border: 1px solid var(--bord); display: block; }
+  .captures .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .projet-vedette ul.tags { padding-left: 0; }
+  .tags li { font-size: .82rem; background: #f1f2ee; border: 1px solid var(--bord);
+        padding: 2px 10px; border-radius: 99px; margin: 0 !important; }
+  .projet-boutique { margin-top: 22px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 22px; }
+  .carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 22px; }
+  .carte h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .carte p { margin: 0 0 12px; color: var(--gris); font-size: .96rem; }
+  .ligne-temps { list-style: none; padding: 0; margin: 0; }
+  .ligne-temps li { position: relative; padding: 0 0 22px 26px; border-left: 2px solid var(--bord); }
+  .ligne-temps li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px;
+        border-radius: 50%; background: var(--vert); }
+  .ligne-temps h3 { margin: 0; font-size: 1.08rem; }
+  .ligne-temps .quand { color: var(--gris); font-size: .9rem; }
+  .ligne-temps p { margin: 6px 0 0; }
+  .competences { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .competences h3 { font-size: 1rem; margin: 0 0 8px; }
+  .offre { background: var(--vert); color: #fff; border-radius: 14px; padding: 32px; }
+  .offre h2 { color: #fff; }
+  .offre p { color: #e5f2ed; max-width: 720px; }
+  .offre ul { columns: 2; padding-left: 20px; margin: 12px 0 24px; }
+  .offre .btn { border-color: #fff; color: var(--vert); background: #fff; }
+  .offre .btn.vide { background: transparent; color: #fff; }
+  .btn.whatsapp, .offre .btn.whatsapp { background: #25d366; border-color: #25d366; color: #fff; }
+  .btn.whatsapp:hover { background: #1ebe5a; }
+  .captures img { cursor: zoom-in; }
+  .surprise { text-align: center; padding: 44px 24px; border-radius: 14px;
+        background: linear-gradient(135deg, #fff8dc 0%, #fde7ec 100%); border: 1px dashed #e0b400; }
+  .surprise h2 { margin: 6px 0 8px; }
+  .surprise p { margin: 0; font-size: 1.15rem; color: var(--gris); font-style: italic; }
+  footer { padding: 30px 0 50px; color: var(--gris); font-size: .9rem; border-top: 1px solid var(--bord); }
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    .projet-vedette { grid-template-columns: 1fr; padding: 20px; }
+    .offre ul { columns: 1; }
+    header.hero { padding: 410px 0 44px; min-height: 0;
+        background:
+          linear-gradient(180deg, rgba(250,250,247,0) 0, rgba(250,250,247,0) 300px, var(--fond) 410px),
+          url("../assets/abide.jpg") center top / 100% auto no-repeat;
+        background-color: var(--fond); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="conteneur">
+    <a class="nom" href="#">Abidé NABIK</a>
+    <div class="droite">
+    <ul>
+      <li><a href="#apropos">About</a></li>
+      <li><a href="#projets">Projects</a></li>
+      <li><a href="#parcours">Background</a></li>
+      <li><a href="#competences">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="langue" href="../" hreflang="fr" lang="fr" title="Version française">FR</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="conteneur">
+    <div class="drapeau"><span></span><span></span><span></span></div>
+    <h1>Abidé NABIK<br>Python, Django and Odoo Developer</h1>
+    <p class="slogan">“Challenges that help me rise”</p>
+    <p class="sous-titre">I build business software designed for Togolese realities:
+      Flooz and T-Money payments, SMS to users, appointments booked by phone.
+      Based in Lomé, I am passionate about data and AI for public services.</p>
+    <div class="boutons">
+      <a class="btn plein" href="#projets">See my projects</a>
+      <a class="btn whatsapp" href="https://wa.me/22898757099?text=Hello%20Abid%C3%A9%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Message me on WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<section id="apropos">
+  <div class="conteneur">
+    <h2>About me</h2>
+    <div class="apropos">
+      <p>I am Moba, a Togolese national, and I earned my <strong>Bachelor's degree in Computer Science with highest honours (mention Très bien)</strong> from the University of Kara. I am now in the <strong>first year of a Master's in Data Engineering</strong>.</p>
+      <p>At work, I learned to look beyond failure: when something does not work, I take concrete steps to get back up and move forward. That is the meaning of my motto, <em>“Challenges that help me rise”</em>.</p>
+      <p>A confident communicator, I enjoy explaining technology simply to users and teams alike. I would also be delighted to train as a <strong>master of ceremonies</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="conteneur">
+    <h2>Projects</h2>
+    <p class="intro">Simple tools for staff and managers: they should remove work, not add to it.</p>
+
+    <article class="projet-vedette">
+      <div>
+        <span class="etiquette">Featured project · Open source</span>
+        <h3>École Togo: school fees, Mobile Money and SMS</h3>
+        <p>An Odoo 17 module for private schools. Parents often pay in small amounts,
+          by Flooz or T-Money: the module tracks every payment and notifies families by SMS,
+          with no extra work for the cashier.</p>
+        <ul>
+          <li>Payments automatically allocated across fee instalments</li>
+          <li>Duplicate Flooz / T-Money payments blocked by transaction reference</li>
+          <li>Numbered receipt and SMS to the parent with the balance due</li>
+          <li>Grouped reminders: one SMS per parent, even with several children</li>
+          <li>One-screen roll call, with SMS to parents of absent pupils</li>
+          <li>SMS kept in a queue during Internet outages</li>
+          <li>Late-payment risk score, explained for each pupil</li>
+          <li>14 automated tests</li>
+        </ul>
+        <ul class="tags"><li>Odoo 17</li><li>Python</li><li>PostgreSQL</li><li>XML / QWeb</li><li>Unit tests</li></ul>
+        <div class="boutons">
+          <a class="btn plein" href="https://github.com/abidenabik19/odoo-ecole-togo">View the code on GitHub</a>
+          <a class="btn" href="https://github.com/abidenabik19/odoo-ecole-togo#installation">Install and test the module</a>
+        </div>
+      </div>
+      <div class="captures">
+        <img src="../assets/ecole-fiche-eleve.jpg" alt="Pupil record: fee instalments, amounts paid and risk score" loading="lazy">
+        <div class="duo">
+          <img src="../assets/ecole-paiement.jpg" alt="Confirmed T-Money payment with receipt number" loading="lazy">
+          <img src="../assets/ecole-impayes.jpg" alt="Overdue payments by pupil and instalment" loading="lazy">
+        </div>
+      </div>
+    </article>
+
+    <article class="projet-vedette projet-boutique">
+      <div>
+        <span class="etiquette">Live</span>
+        <h3>JTF DE FOREVER: online shop and till for a retailer</h3>
+        <p>A complete Django application for a retailer selling building materials,
+          cosmetics and crafts: an online shop for customers, and a back office
+          for the owner and her sales staff.</p>
+        <ul>
+          <li><strong>Shop:</strong> catalogue by category, sizes and prices per variant, sold by the metre or half cubic metre</li>
+          <li><strong>Ordering:</strong> delivery with fees estimated by geolocation or in-store pickup, deposit, quote requests</li>
+          <li><strong>In-store till:</strong> cash, T-Money or Flooz, discounts, change with suggested notes, sales on credit</li>
+          <li><strong>Kanban orders:</strong> to pay, to approve, to deliver, closed</li>
+          <li><strong>Stock:</strong> low-stock and expiry alerts, goods-received log</li>
+          <li><strong>Reports:</strong> sales, profit, average basket, stock value; PDF export and sharing on WhatsApp</li>
+          <li><strong>Order tracking</strong> for customers, with a downloadable purchase order</li>
+          <li><strong>Sales staff:</strong> separate accounts; staff cannot see reports or profits</li>
+          <li><strong>Built-in assistant:</strong> a chat in the back office that answers questions about stock, sales and orders, with quick questions (“What is left”, “What is missing”, “Today's outgoing”)</li>
+          <li>Face login for the owner</li>
+        </ul>
+        <ul class="tags"><li>Django</li><li>Python</li><li>Form.io</li><li>Tailwind CSS</li><li>Mobile Money</li></ul>
+        <div class="boutons">
+          <a class="btn plein" href="https://nabik.pythonanywhere.com/" target="_blank" rel="noopener">Visit the shop</a>
+        </div>
+      </div>
+      <div class="captures">
+        <img src="../assets/jtf-catalogue.jpg" alt="JTF DE FOREVER shop: catalogue with category filters and prices in FCFA" loading="lazy">
+        <img src="../assets/jtf-caisse.jpg" alt="Till: in-store sale, discount, cash, T-Money or Flooz payment, change with suggested notes" loading="lazy">
+        <img src="../assets/jtf-rapports.jpg" alt="Reports: sales, profit, average basket, remaining stock, PDF export and WhatsApp" loading="lazy">
+        <img src="../assets/jtf-tableau-de-bord.jpg" alt="Dashboard: today's sales, orders to approve, low stock and expiry" loading="lazy">
+        <div class="duo">
+          <img src="../assets/jtf-assistant.jpg" alt="Built-in assistant: chat answering questions on stock, sales and orders" loading="lazy">
+          <img src="../assets/jtf-vendeuses.jpg" alt="Sales staff account management" loading="lazy">
+        </div>
+        <div class="duo">
+          <img src="../assets/jtf-commande.jpg" alt="Checkout: delivery or pickup, fees estimated by geolocation" loading="lazy">
+          <img src="../assets/jtf-suivi.jpg" alt="Order tracking with downloadable purchase order" loading="lazy">
+        </div>
+      </div>
+    </article>
+
+    <div class="grille">
+      <div class="carte">
+        <h3>Ticket management for public administration</h3>
+        <p>Designed a ticketing system for public administrations: receiving, tracking and handling citizen requests.</p>
+        <ul class="tags"><li>Odoo</li></ul>
+      </div>
+      <div class="carte">
+        <h3>Task and leave management</h3>
+        <p>Designed a system to track staff tasks and leave requests.</p>
+        <ul class="tags"><li>Odoo</li></ul>
+      </div>
+      <div class="carte">
+        <h3>Online administrative forms</h3>
+        <p>Designed digital forms for administrative procedures.</p>
+        <ul class="tags"><li>Form.io</li><li>Google Forms</li></ul>
+      </div>
+      <div class="carte">
+        <h3>International hackathon: GDELT and World Bank data</h3>
+        <p>Data Engineer in a team from Benin and Côte d'Ivoire: collecting, preparing and analysing data to study Benin's development.</p>
+        <ul class="tags"><li>Data engineering</li><li>Python</li></ul>
+      </div>
+      <div class="carte">
+        <h3>Mobile maths game</h3>
+        <p>Arithmetic game app with score tracking.</p>
+        <ul class="tags"><li>C#</li><li>Xamarin</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="conteneur">
+    <h2>Background</h2>
+    <p class="intro">A Master's in Data Engineering in progress, a Bachelor's in Computer Science and 11 months of professional experience.</p>
+    <ul class="ligne-temps">
+      <li>
+        <h3>Master's in Data Engineering, first year</h3>
+        <div class="quand">In progress</div>
+      </li>
+      <li>
+        <h3>Odoo Developer</h3>
+        <div class="quand">3 months</div>
+        <p>Designed a ticketing system for public administrations,
+          and a system to track staff tasks and leave.</p>
+      </li>
+      <li>
+        <h3>Form.io Developer</h3>
+        <div class="quand">5 months</div>
+        <p>Designed digital forms for online administrative procedures.</p>
+      </li>
+      <li>
+        <h3>IT support and online assistance</h3>
+        <div class="quand">3 months</div>
+        <p>Supported users of Togolese public-service platforms: handling complaints,
+          tracking requests and identifying the technical issues users face in online procedures.</p>
+      </li>
+      <li>
+        <h3>Professional Bachelor's in Computer Science, highest honours</h3>
+        <div class="quand">University of Kara</div>
+      </li>
+      <li>
+        <h3>Baccalauréat, Series D (Science)</h3>
+        <div class="quand">Collège Catholique Saint Paul, Dapaong · 2022</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="conteneur">
+    <h2>Skills</h2>
+    <div class="competences">
+      <div class="carte"><h3>Development</h3><p>Python, Django, Odoo, Java, C#, SQL, HTML and CSS, Xamarin</p></div>
+      <div class="carte"><h3>Data</h3><p>Data collection, cleaning and analysis, MySQL, PostgreSQL, dashboards</p></div>
+      <div class="carte"><h3>Systems and networks</h3><p>Linux (Ubuntu), Windows, DNS, LDAP, Samba, FTP, IT security fundamentals</p></div>
+      <div class="carte"><h3>Soft skills</h3><p>Confident communication, resilience, teamwork, strong sense of user service</p></div>
+      <div class="carte"><h3>Languages</h3><p>French: fluent; English: read, spoken and written; Spanish: read and written</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="evenements">
+  <div class="conteneur">
+    <div class="surprise">
+      <span class="etiquette">Coming soon</span>
+      <h2>For your events</h2>
+      <p>A surprise is waiting for you here very soon…</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="conteneur">
+    <div class="offre">
+      <h2>Let's work together</h2>
+      <p>I am available for Odoo assignments and web projects, in Lomé or remotely:</p>
+      <ul>
+        <li>Odoo installation and configuration</li>
+        <li>Custom Odoo modules</li>
+        <li>Mobile Money payments and SMS</li>
+        <li>Online forms and procedures (Form.io, Google Forms)</li>
+        <li>Django web applications</li>
+        <li>Dashboards and data analysis</li>
+      </ul>
+      <div class="boutons">
+        <a class="btn whatsapp" href="https://wa.me/22898757099?text=Hello%20Abid%C3%A9%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="mailto:whynotnabik@gmail.com">whynotnabik@gmail.com</a>
+        <a class="btn vide" href="https://github.com/abidenabik19">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="conteneur">© Abidé NABIK · Lomé, Togo</div>
+</footer>
+
+<script>
+  // Clicking a screenshot opens it full size in a new tab
+  document.querySelectorAll('.captures img').forEach(function (img) {
+    img.addEventListener('click', function () { window.open(img.src, '_blank'); });
+  });
+</script>
+</body>
+</html>

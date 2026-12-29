@@ -9,6 +9,8 @@
 <meta property="og:description" content="Logiciels de gestion pensés pour les réalités togolaises : Mobile Money, SMS, téléphone.">
 <meta property="og:image" content="https://abidenabik19.github.io/assets/ecole-fiche-eleve.jpg">
 <link rel="icon" href="assets/favicon.png">
+<link rel="alternate" hreflang="en" href="https://abidenabik19.github.io/en/">
+<link rel="alternate" hreflang="fr" href="https://abidenabik19.github.io/">
 <style>
   :root {
     --vert: #006a4e; --vert-clair: #e6f2ee; --jaune: #ffce00; --rouge: #d21034;
@@ -25,6 +27,10 @@
   nav .conteneur { display: flex; align-items: center; justify-content: space-between; height: 58px; }
   nav .nom { font-weight: 700; text-decoration: none; color: var(--texte); }
   nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  nav .droite { display: flex; align-items: center; gap: 22px; }
+  nav .langue { font-weight: 700; font-size: .85rem; text-decoration: none; color: var(--vert);
+        border: 2px solid var(--vert); border-radius: 6px; padding: 2px 8px; }
+  nav .langue:hover { background: var(--vert); color: #fff; }
   nav ul a { text-decoration: none; color: var(--gris); font-size: .95rem; }
   nav ul a:hover { color: var(--vert); }
   header.hero { padding: 96px 0 84px; min-height: 600px;
@@ -109,6 +115,7 @@
 <nav>
   <div class="conteneur">
     <a class="nom" href="#">Abidé NABIK</a>
+    <div class="droite">
     <ul>
       <li><a href="#apropos">À propos</a></li>
       <li><a href="#projets">Projets</a></li>
@@ -116,6 +123,8 @@
       <li><a href="#competences">Compétences</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <a class="langue" href="en/" hreflang="en" lang="en" title="English version">EN</a>
+    </div>
   </div>
 </nav>
 
