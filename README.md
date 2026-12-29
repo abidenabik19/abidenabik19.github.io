@@ -1,6 +1,8 @@
 # Portfolio d'Abidé NABIK
 
-Site : https://abidenabik19.github.io
+**Portfolio**
+- 🇫🇷 Français : https://abidenabik19.github.io
+- 🇬🇧 English : https://abidenabik19.github.io/en/
 
-Développeuse Python, Django et Odoo à Lomé (Togo). Une seule page HTML et CSS, sans dépendance,
+Développeuse Python, Django et Odoo à Lomé (Togo). Deux pages HTML et CSS (français et anglais), sans dépendance,
 publiée par GitHub Pages depuis la branche `main`.
