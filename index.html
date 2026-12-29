@@ -37,6 +37,7 @@
   .drapeau span { flex: 1; } .drapeau span:nth-child(1){background:var(--vert)}
   .drapeau span:nth-child(2){background:var(--jaune)} .drapeau span:nth-child(3){background:var(--rouge)}
   h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 0 14px; }
+  .slogan { font-size: 1.15rem; font-style: italic; font-weight: 600; color: var(--vert); margin: 0 0 14px; }
   .sous-titre { font-size: 1.2rem; color: var(--gris); max-width: 680px; margin: 0 0 28px; }
   .boutons { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600;
@@ -46,6 +47,8 @@
   section { padding: 56px 0; border-top: 1px solid var(--bord); }
   h2 { font-size: 1.7rem; margin: 0 0 8px; }
   .intro { color: var(--gris); margin: 0 0 30px; max-width: 720px; }
+  .apropos { max-width: 760px; font-size: 1.06rem; }
+  .apropos p { margin: 0 0 14px; }
   .projet-vedette { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: start;
         background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 28px; }
   .etiquette { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .04em;
@@ -103,6 +106,7 @@
   <div class="conteneur">
     <a class="nom" href="#">Abidé NABIK</a>
     <ul>
+      <li><a href="#apropos">À propos</a></li>
       <li><a href="#projets">Projets</a></li>
       <li><a href="#parcours">Parcours</a></li>
       <li><a href="#competences">Compétences</a></li>
@@ -115,6 +119,7 @@
   <div class="conteneur">
     <div class="drapeau"><span></span><span></span><span></span></div>
     <h1>Abidé NABIK<br>Développeuse Python, Django et Odoo</h1>
+    <p class="slogan">« Des défis pour me relever »</p>
     <p class="sous-titre">Je conçois des logiciels de gestion pensés pour les réalités togolaises :
       paiements par Flooz et T-Money, SMS aux usagers, prise de rendez-vous au téléphone.
       Basée à Lomé, je m'intéresse à la data et à l'IA au service des services publics.</p>
@@ -124,6 +129,17 @@
     </div>
   </div>
 </header>
+
+<section id="apropos">
+  <div class="conteneur">
+    <h2>À propos</h2>
+    <div class="apropos">
+      <p>Je suis Moba, de nationalité togolaise, et j'ai obtenu ma <strong>Licence en informatique avec la mention Très bien</strong> à l'Université de Kara.</p>
+      <p>En entreprise, j'ai appris à aller au-delà de l'échec : quand quelque chose ne marche pas, je prends des mesures concrètes pour me relever et avancer. C'est le sens de ma devise, <em>« Des défis pour me relever »</em>.</p>
+      <p>À l'aise pour communiquer, j'aime expliquer simplement le numérique aux usagers comme aux équipes. Je serais d'ailleurs ravie de suivre une formation en <strong>maîtrise de cérémonie</strong>.</p>
+    </div>
+  </div>
+</section>
 
 <section id="projets">
   <div class="conteneur">
@@ -243,7 +259,7 @@
           suivi des demandes, identification des difficultés techniques rencontrées dans les démarches en ligne.</p>
       </li>
       <li>
-        <h3>Licence professionnelle en informatique</h3>
+        <h3>Licence professionnelle en informatique, mention Très bien</h3>
         <div class="quand">Université de Kara</div>
       </li>
       <li>
@@ -261,6 +277,7 @@
       <div class="carte"><h3>Développement</h3><p>Python, Django, Odoo, Java, C#, SQL, HTML et CSS, Xamarin</p></div>
       <div class="carte"><h3>Données</h3><p>Collecte, nettoyage et analyse de données, MySQL, PostgreSQL, tableaux de bord</p></div>
       <div class="carte"><h3>Systèmes et réseaux</h3><p>Linux (Ubuntu), Windows, DNS, LDAP, Samba, FTP, bases de la sécurité informatique</p></div>
+      <div class="carte"><h3>Savoir-être</h3><p>Aisance à communiquer, résilience, travail en équipe, sens du service aux usagers</p></div>
       <div class="carte"><h3>Langues</h3><p>Français courant, anglais lu, parlé et écrit, espagnol lu et écrit</p></div>
     </div>
   </div>
